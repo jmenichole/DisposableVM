@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DisposableVM - Bug Bounty Security Lab</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main Content -->
+    <div class="container">
+        <header>
+            <h1>🔒 DisposableVM</h1>
+            <p class="subtitle">Your Disposable Bug Bounty Security Lab</p>
+        </header>
+
+        <main>
+            <div class="info-section">
+                <h2>Welcome to Your Security Testing Environment</h2>
+                <p>Learn bug bounty hunting with our interactive tutorial. You can also set up a local VM with pre-configured security tools for hands-on practice.</p>
+                
+                <div class="action-buttons">
+                    <button id="start-tutorial-btn" class="btn-primary">🎓 Start Tutorial</button>
+                    <a href="https://github.com/jmenichole/DisposableVM" target="_blank" class="btn-secondary">📦 Get the VM Setup</a>
+                </div>
+                
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h3>🔍 OWASP ZAP</h3>
+                        <p>Web application security scanner</p>
+                    </div>
+                    <div class="tool-card">
+                        <h3>🐋 Docker</h3>
+                        <p>Containerized testing environments</p>
+                    </div>
+                    <div class="tool-card">
+                        <h3>🐍 Python 3</h3>
+                        <p>With security libraries installed</p>
+                    </div>
+                    <div class="tool-card">
+                        <h3>📦 Node.js</h3>
+                        <p>JavaScript runtime environment</p>
+                    </div>
+                    <div class="tool-card">
+                        <h3>🗺️ Nmap</h3>
+                        <p>Network scanning and discovery</p>
+                    </div>
+                    <div class="tool-card">
+                        <h3>💉 SQLMap</h3>
+                        <p>Automated SQL injection tool</p>
+                    </div>
+                </div>
+
+                <div class="setup-section">
+                    <h3>💻 Want to Practice Locally?</h3>
+                    <p>Clone the repository and set up your own DisposableVM with Vagrant:</p>
+                    <div class="code-block">
+                        <code>git clone https://github.com/jmenichole/DisposableVM.git<br>
+cd DisposableVM<br>
+vagrant up</code>
+                    </div>
+                    <p>The VM includes:</p>
+                    <ul class="feature-list">
+                        <li>✅ Pre-installed security tools (OWASP ZAP, nmap, sqlmap, etc.)</li>
+                        <li>✅ Throwaway user account for safe testing</li>
+                        <li>✅ Helper scripts for snapshots and cleanup</li>
+                        <li>✅ This tutorial hosted locally</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Tutorial Overlay -->
+    <div id="tutorial-overlay" class="tutorial-overlay">
+        <div class="tutorial-content">
+            <div class="tutorial-header">
+                <h2 id="tutorial-title">Welcome to Bug Bounty Hunting! 🎯</h2>
+                <button id="skip-tutorial" class="btn-skip">Skip Tutorial</button>
+            </div>
+            
+            <div class="tutorial-body">
+                <div class="tutorial-step active" data-step="1">
+                    <div class="step-indicator">Step 1 of 7</div>
+                    <h3>🎓 What is Bug Bounty Hunting?</h3>
+                    <p>Bug bounty hunting is the practice of finding and reporting security vulnerabilities in web applications, systems, and software. Companies run bug bounty programs to crowdsource security testing and reward researchers who discover security issues.</p>
+                    <p><strong>Key Benefits:</strong></p>
+                    <ul>
+                        <li>Earn money by finding security vulnerabilities</li>
+                        <li>Learn real-world security testing skills</li>
+                        <li>Help make the internet safer</li>
+                        <li>Build your reputation in the security community</li>
+                    </ul>
+                </div>
+
+                <div class="tutorial-step" data-step="2">
+                    <div class="step-indicator">Step 2 of 7</div>
+                    <h3>🔍 Reconnaissance Phase</h3>
+                    <p>The first step in bug bounty hunting is information gathering (reconnaissance). You need to understand your target before testing.</p>
+                    <p><strong>Key Activities:</strong></p>
+                    <ul>
+                        <li><strong>Subdomain Enumeration:</strong> Find all subdomains of the target</li>
+                        <li><strong>Port Scanning:</strong> Identify open ports and services</li>
+                        <li><strong>Technology Stack:</strong> Identify frameworks, servers, and technologies used</li>
+                        <li><strong>Content Discovery:</strong> Find hidden directories and files</li>
+                    </ul>
+                    <p><strong>Tools to use:</strong> nmap, dirb, nikto, or custom scripts</p>
+                </div>
+
+                <div class="tutorial-step" data-step="3">
+                    <div class="step-indicator">Step 3 of 7</div>
+                    <h3>🕷️ Common Vulnerability Types</h3>
+                    <p>Understanding common vulnerability types is essential for effective bug bounty hunting:</p>
+                    <ul>
+                        <li><strong>XSS (Cross-Site Scripting):</strong> Injecting malicious scripts into web pages</li>
+                        <li><strong>SQL Injection:</strong> Manipulating database queries through user input</li>
+                        <li><strong>CSRF (Cross-Site Request Forgery):</strong> Forcing users to execute unwanted actions</li>
+                        <li><strong>IDOR (Insecure Direct Object Reference):</strong> Accessing unauthorized resources</li>
+                        <li><strong>Authentication Bypass:</strong> Circumventing login mechanisms</li>
+                        <li><strong>Authorization Issues:</strong> Accessing resources with insufficient privileges</li>
+                        <li><strong>SSRF (Server-Side Request Forgery):</strong> Making the server perform unintended requests</li>
+                    </ul>
+                </div>
+
+                <div class="tutorial-step" data-step="4">
+                    <div class="step-indicator">Step 4 of 7</div>
+                    <h3>🛠️ Using Your DisposableVM Tools</h3>
+                    <p>Your VM comes pre-configured with essential security testing tools:</p>
+                    <ul>
+                        <li><strong>OWASP ZAP:</strong> Run <code>zap</code> to launch the proxy and scanner</li>
+                        <li><strong>Nmap:</strong> Scan targets with <code>nmap -sV target.com</code></li>
+                        <li><strong>SQLMap:</strong> Test for SQL injection with <code>sqlmap -u "URL"</code></li>
+                        <li><strong>Nikto:</strong> Web server scanner with <code>nikto -h target.com</code></li>
+                        <li><strong>Python:</strong> Write custom scripts in <code>~/workspace/</code></li>
+                        <li><strong>Docker:</strong> Run isolated testing environments</li>
+                    </ul>
+                    <p><strong>Pro Tip:</strong> Always create a snapshot before testing with <code>~/scripts/snapshot.sh</code></p>
+                </div>
+
+                <div class="tutorial-step" data-step="5">
+                    <div class="step-indicator">Step 5 of 7</div>
+                    <h3>📝 Best Practices & Ethics</h3>
+                    <p>Ethical bug bounty hunting requires following rules and best practices:</p>
+                    <ul>
+                        <li><strong>Read the Rules:</strong> Always read the program's scope and rules carefully</li>
+                        <li><strong>Stay In Scope:</strong> Only test targets explicitly listed in the program scope</li>
+                        <li><strong>Don't Be Destructive:</strong> Avoid DoS attacks or data destruction</li>
+                        <li><strong>Report Responsibly:</strong> Report vulnerabilities to the proper channels</li>
+                        <li><strong>Keep It Confidential:</strong> Don't disclose vulnerabilities publicly before they're fixed</li>
+                        <li><strong>Use Test Data:</strong> Never access or exfiltrate real user data</li>
+                        <li><strong>Document Everything:</strong> Keep detailed notes and screenshots</li>
+                    </ul>
+                    <p class="warning">⚠️ Unauthorized hacking is illegal. Only test systems you have permission to test!</p>
+                </div>
+
+                <div class="tutorial-step" data-step="6">
+                    <div class="step-indicator">Step 6 of 7</div>
+                    <h3>📊 Setting Up Your Workflow</h3>
+                    <p>Establish a systematic workflow for bug bounty hunting:</p>
+                    <ol>
+                        <li><strong>Choose a Program:</strong> Start with beginner-friendly programs on HackerOne, Bugcrowd, or Intigriti</li>
+                        <li><strong>Create a Snapshot:</strong> Run <code>~/scripts/snapshot.sh baseline</code> before testing</li>
+                        <li><strong>Reconnaissance:</strong> Gather information about your target</li>
+                        <li><strong>Identify Attack Surface:</strong> Map out potential entry points</li>
+                        <li><strong>Test Vulnerabilities:</strong> Systematically test for security issues</li>
+                        <li><strong>Document Findings:</strong> Take screenshots and notes</li>
+                        <li><strong>Write Report:</strong> Create a clear, reproducible vulnerability report</li>
+                        <li><strong>Clean Up:</strong> Use <code>~/scripts/repro.sh baseline</code> to reset your environment</li>
+                    </ol>
+                </div>
+
+                <div class="tutorial-step" data-step="7">
+                    <div class="step-indicator">Step 7 of 7</div>
+                    <h3>🚀 Ready to Start? Here Are Your First Steps!</h3>
+                    <p>Now that you understand the basics, here are some suggested starting prompts to begin your bug bounty journey:</p>
+                    <div class="prompts-box">
+                        <h4>Beginner-Friendly Starting Points:</h4>
+                        <ul>
+                            <li><strong>"Scan a practice target for open ports"</strong>
+                                <br><code>nmap -sV scanme.nmap.org</code>
+                            </li>
+                            <li><strong>"Set up OWASP ZAP proxy"</strong>
+                                <br><code>zap</code> (Then configure your browser to use the ZAP proxy)
+                            </li>
+                            <li><strong>"Enumerate subdomains"</strong>
+                                <br>Create a Python script using libraries like <code>requests</code>
+                            </li>
+                            <li><strong>"Test a deliberately vulnerable app"</strong>
+                                <br><code>docker run -d -p 3000:3000 bkimminich/juice-shop</code>
+                                <br>Then test the OWASP Juice Shop at http://localhost:3000
+                            </li>
+                            <li><strong>"Practice on legal targets"</strong>
+                                <br>Visit HackerOne, Bugcrowd, or use <a href="https://www.hackthebox.com" target="_blank">HackTheBox</a> for practice
+                            </li>
+                        </ul>
+                        <h4>Remember:</h4>
+                        <p>🎯 Start with programs that have "Easy" or "Low Hanging Fruit" labels</p>
+                        <p>📚 Keep learning - read writeups and reports from other hunters</p>
+                        <p>💪 Be persistent - your first bounty may take time, but it will come!</p>
+                    </div>
+                    <p class="success-message">🎉 You're all set! Happy hunting, and stay ethical!</p>
+                </div>
+            </div>
+
+            <div class="tutorial-footer">
+                <button id="prev-btn" class="btn-nav" disabled>← Previous</button>
+                <div class="tutorial-dots">
+                    <span class="dot active" data-step="1"></span>
+                    <span class="dot" data-step="2"></span>
+                    <span class="dot" data-step="3"></span>
+                    <span class="dot" data-step="4"></span>
+                    <span class="dot" data-step="5"></span>
+                    <span class="dot" data-step="6"></span>
+                    <span class="dot" data-step="7"></span>
+                </div>
+                <button id="next-btn" class="btn-nav">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="tutorial.js"></script>
+</body>
+</html>
